@@ -1,0 +1,153 @@
+p {
+    font: bolder;
+    font-family: Arial, Helvetica, sans-serif;
+}
+header {
+     background-color: rgb(142, 142, 142);
+      border-bottom: 10px solid #090808;
+      padding: 2px 0; /* Espaciado interno */
+}
+
+#logoMM {
+  position: fixed; /* o 'absolute' si prefieres */
+  top: 0;
+  left: 0;
+  margin: 14px; /* margen opcional */
+  z-index: 999; /* para que quede por encima de otros elementos */
+}
+
+#logoMM img {
+  /* Sin borde */
+  border: none;
+  /* Transición suave para el efecto de agrandamiento */
+  transition: transform 0.3s ease;
+}
+#logoMM img:hover {
+  /* Agranda la imagen ligeramente */
+  transform: scale(1.15);
+}
+
+  nav ul {
+    list-style: none; /* Elimina los puntos de la lista */
+    padding: 0; /* Elimina el padding */
+    margin: 0; /* Elimina el margen */
+    display: flex; /* Alinea los elementos horizontalmente */
+    justify-content: right; /* Centra los elementos si es necesario */
+  }
+
+#lista1 ul{
+  list-style: none; /* Elimina los puntos de la lista */
+    padding: 0; /* Elimina el padding */
+    margin: 0; /* Elimina el margen */
+    display: flex; /* Alinea los elementos horizontalmente */
+  justify-content: center;
+
+}
+nav ul li a {
+    text-decoration: none; /* Elimina el subrayado */
+    padding: 10px 20px; /* Espaciado interno para que parezca un botón */
+    border-radius: 1px; /* Bordes redondeados */
+    margin: 0; /* Espacio entre los elementos */
+  }
+   .btn {
+    background-color:none;
+    color: rgb(5, 5, 5) !important;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+  }
+  .btn:hover {
+  background-color: rgb(115, 113, 113); /* color de fondo al pasar el mouse */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* sombra para resaltar */
+  transform: scale(1.05); /* un pequeño aumento */
+  border-radius: 5px;
+  }
+  #tituloPrincipal {
+    text-align: center;
+
+  }
+
+ /* <------------------  DISEÑO RESPONSIVE PARA CELULARES O TABLETS  ------------------------>
+
+ /* Para pantallas de 768px o menos (típico para tabletas en orientación vertical) */
+@media screen and (max-width: 768px) {
+    /* Ajusta el encabezado para que el logo y el menú no se superpongan */
+
+     #tituloPrincipal {
+    font-size: 250%;
+  }
+
+
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centra los elementos */
+        padding-top: 20px; /* Espacio para el logo que ahora estará arriba */
+    }
+
+    /* Posiciona el logo de forma que no sea fixed y se integre con el flujo */
+    #logoMM {
+        position: static; /* Cambia de 'fixed' a 'static' */
+        margin-bottom: 1px;
+        margin-top: 1px;
+        text-align: center;
+    }
+
+    /* Ajusta la imagen del logo */
+    #logoMM img {
+        width: 200px; /* Cambia el tamaño del logo */
+    }
+
+    /* Mueve la navegación al centro y ajusta el tamaño de la fuente */
+    nav ul {
+        justify-content: center;
+        flex-wrap: wrap; /* Permite que los elementos pasen a la siguiente línea si no caben */
+    }
+    
+    /* Reduce el padding para los botones */
+    nav ul li a {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+}
+
+#lista1 {
+    font-weight: bold; /* Pone el texto en negrita */
+    font-size: 1.2rem; /* Aumenta el tamaño de la fuente. Puedes usar px, em o rem */
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 1px;
+    margin: 0;
+}
+
+/* Para pantallas de 480px o menos (típico para móviles) */
+@media screen and (max-width: 480px) {
+    /* El encabezado se mantiene centrado con el flexbox del media query anterior */
+    header {
+        padding-top: 40px;
+    }
+
+    /* Ajusta el tamaño del logo para móviles */
+    #logoMM img {
+        width: 150px;
+    }
+
+    /* Apila los elementos de la lista en una columna para mejor visibilidad */
+    nav ul {
+        flex-direction: column;
+        align-items: center; /* Alinea los elementos al centro */
+    }
+
+    /* Aumenta el espaciado vertical entre los elementos de la lista para facilitar el toque */
+    nav ul li {
+        margin-bottom: 10px;
+    }
+    
+    /* Asegura que los botones ocupen el ancho completo para un mejor clic */
+    nav ul li a {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box; /* Para incluir padding y borde en el ancho total */
+        font-size: 12px; /* Reduce aún más la fuente */
+    }
+}
